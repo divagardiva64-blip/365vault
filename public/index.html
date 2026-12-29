@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>365Vault 🚀 — 365 Days Money Saving Challenge</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1512'/%3E%3Crect x='10' y='12' width='44' height='40' rx='8' fill='none' stroke='%2310b981' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='none' stroke='%2334d399' stroke-width='4'/%3E%3Cpath d='M32 23v-4M32 45v-4M23 32h-4M45 32h-4' stroke='%2334d399' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="description" content="One Day. One Saving. One Big Goal. Personal 365-day money saving challenge vault with one-time Strike Out, monthly reports, charts, badges, backups, and Web Push reminders." />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Simple Name-Only Entry Screen (Green & White Modern Branding) -->
+  <div id="entry-view" class="entry-screen" hidden>
+    <div class="entry-layout">
+      <section class="entry-hero">
+        <div class="brand brand--hero">
+          <div class="brand-mark brand-mark--lg" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <circle cx="12" cy="12" r="3.6" />
+              <path d="M12 8.4V6.8M12 17.2v-1.6M8.4 12H6.8M17.2 12h-1.6" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>365Vault 🚀</h1>
+            <p class="brand-subtitle">365 Days Money Saving Challenge</p>
+          </div>
+        </div>
+
+        <p class="entry-tagline">One Day. One Saving. One Big Goal.</p>
+        <p class="entry-desc">
+          Save ₹1 on Day 1, ₹2 on Day 2, up to ₹365 on Day 365 to build a disciplined <strong>₹66,795</strong> vault — plus one permanent <strong>Strike Out</strong> power-up when you want to log a custom amount.
+        </p>
+
+        <div class="countdown-card countdown-card--entry" id="entry-countdown-card">
+          <div class="countdown-card-top">
+            <span class="countdown-eyebrow" id="entry-countdown-label">Challenge Starts · January 1, 2027</span>
+            <span class="countdown-tz" id="entry-countdown-tz">IST</span>
+          </div>
+          <div class="countdown-grid" id="entry-countdown-grid">
+            <div class="countdown-unit">
+              <span class="countdown-num" id="entry-cd-days">--</span>
+              <span class="countdown-unit-label">Days</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="entry-cd-hours">--</span>
+              <span class="countdown-unit-label">Hrs</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="entry-cd-mins">--</span>
+              <span class="countdown-unit-label">Min</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-num" id="entry-cd-secs">--</span>
+              <span class="countdown-unit-label">Sec</span>
+            </div>
+          </div>
+          <p class="countdown-note" id="entry-countdown-note">
+            Official schedule: January 1, 2027 – December 31, 2027. All 365 days are open to save anytime.
+          </p>
+        </div>
+
+        <ul class="entry-highlights">
+          <li>Offline-ready personal vault backed by local SQLite</li>
+          <li>Monthly reports, inline SVG charts, PDF &amp; Excel (.xlsx) exports</li>
+          <li>Checksummed backup/restore &amp; browser Web Push reminders</li>
+        </ul>
+      </section>
+
+      <section class="entry-card" aria-label="Enter 365Vault">
+        <div class="entry-card-header">
+          <span class="entry-badge">Personal Single-User Vault</span>
+          <h2>Welcome to 365Vault 🚀</h2>
+          <p>Enter your name to personalize your dashboard and exported reports.</p>
+        </div>
+
+        <div id="entry-error" class="entry-alert" role="alert" hidden></div>
+
+        <form id="name-entry-form" class="entry-form" novalidate>
+          <div class="field-group">
+            <label for="name-entry-input" class="entry-label">Enter Your Name</label>
+            <input
+              id="name-entry-input"
+              name="display_name"
+              type="text"
+              maxlength="60"
+              placeholder="Enter Your Name"
+              autocomplete="name"
+              required
+            />
+          </div>
+          <button type="submit" id="name-entry-submit" class="btn-entry-primary">Login</button>
+        </form>
+
+        <p class="entry-disclaimer">
+          Personal name-based entry screen for a single-user vault — not password or account security.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <!-- Main Dashboard Shell -->
+  <div id="app-view" class="app-shell" hidden>
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3" />
+            <circle cx="12" cy="12" r="3.6" />
+            <path d="M12 8.4V6.8M12 17.2v-1.6M8.4 12H6.8M17.2 12h-1.6" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title-line">
+            <h1>365Vault 🚀</h1>
+            <span class="brand-tagline-pill">One Day. One Saving. One Big Goal.</span>
+          </div>
+          <p class="brand-subtitle">
+            <span id="header-welcome-text" class="welcome-greeting">Welcome!</span>
+            <span class="subtitle-sep" aria-hidden="true">·</span>
+            <span>365 Days Money Saving Challenge</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="total-saved-pill" title="Total saved in your vault">
+          <span class="total-saved-label">Total Saved</span>
+          <strong id="header-total-saved">₹0</strong>
+        </div>
+
+        <button type="button" id="notif-bell-btn" class="icon-btn icon-btn--badge" aria-label="Open Notification Settings" title="Notifications">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+          </svg>
+          <span id="notif-bell-badge" class="bell-badge" hidden>0</span>
+        </button>
+
+        <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle dark or light theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+
+        <button id="refresh-btn" class="btn btn-ghost btn-sm" type="button" title="Refresh data from vault">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <path d="M21 3v6h-6" />
+          </svg>
+          <span class="hide-xs">Refresh</span>
+        </button>
+
+        <div class="user-menu">
+          <button type="button" id="change-name-btn" class="btn btn-secondary btn-sm" title="Change display name">Change Name</button>
+          <button type="button" id="exit-btn" class="btn btn-ghost btn-sm" title="Return to name entry screen">Exit</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <div id="load-error-banner" class="error-banner" role="alert" hidden>
+        <div class="error-banner-text">
+          <strong>Unable to load vault data.</strong>
+          <span id="load-error-message">Please check that the server is running and try again.</span>
+        </div>
+        <button id="retry-load-btn" class="btn btn-primary btn-sm" type="button">Retry</button>
+      </div>
+
+      <!-- Challenge Start / Live Countdown Banner -->
+      <section id="challenge-banner" class="challenge-banner" aria-label="Challenge Schedule">
+        <div class="challenge-banner-info">
+          <div class="challenge-pill-row">
+            <span id="challenge-phase-pill" class="status-pill status-pill--pending">Upcoming</span>
+            <span class="challenge-dates">
+              Official Start: <strong id="challenge-start-label">January 1, 2027</strong>
+              · End: <strong id="challenge-end-label">December 31, 2027</strong>
+            </span>
+          </div>
+          <p id="challenge-banner-text" class="challenge-banner-text">
+            All 365 days are open to save anytime (Asia/Kolkata). Completed days stay locked against duplicate saves.
+          </p>
+        </div>
+
+        <div id="challenge-countdown-wrap" class="challenge-countdown">
+          <div class="cd-chip"><strong id="cd-days">00</strong><span>Days</span></div>
+          <div class="cd-chip"><strong id="cd-hours">00</strong><span>Hrs</span></div>
+          <div class="cd-chip"><strong id="cd-mins">00</strong><span>Min</span></div>
+          <div class="cd-chip"><strong id="cd-secs">00</strong><span>Sec</span></div>
+        </div>
+      </section>
+
+      <!-- Dashboard Summary Cards -->
+      <section class="dashboard" aria-label="Savings Dashboard">
+        <article class="stat-card stat-card--hero">
+          <div class="stat-label-row">
+            <span class="stat-label">Total Saved</span>
+            <span id="stat-progress-percent" class="stat-chip stat-chip--emerald">0%</span>
+          </div>
+          <div id="stat-total-savings" class="stat-value">₹0</div>
+          <div class="progress-track" role="progressbar" aria-label="Savings progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="stat-progress-bar-wrap">
+            <div id="stat-progress-bar" class="progress-fill"></div>
+          </div>
+          <div class="stat-meta">
+            <span>Target <strong id="stat-target-total">₹66,795</strong></span>
+            <span id="stat-remaining-target">₹66,795 to go</span>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Completed Days</span>
+          <div class="stat-value">
+            <span id="stat-completed-days">0</span>
+            <span class="stat-denom">/ 365</span>
+          </div>
+          <div id="stat-completed-meta" class="stat-meta">No days saved yet</div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Remaining Days</span>
+          <div id="stat-remaining-days" class="stat-value">365</div>
+          <div id="stat-remaining-meta" class="stat-meta">Challenge starts Jan 1, 2027</div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Start Date</span>
+          <div id="stat-start-date" class="stat-value stat-value--date">Jan 1, 2027</div>
+          <div id="stat-streak-meta" class="stat-meta">Longest streak: 0 days</div>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Strike Out Status</span>
+          <div class="stat-pill-row">
+            <span id="stat-strike-status" class="status-pill status-pill--available">Available</span>
+          </div>
+          <div id="stat-strike-status-meta" class="stat-meta">One-time use across 365 days</div>
+        </article>
+
+        <article class="stat-card" id="stat-strike-amount-card">
+          <div class="stat-label-row">
+            <span class="stat-label">Strike Out Amount</span>
+            <span id="stat-strike-day-badge" class="stat-chip stat-chip--strike" hidden>Day —</span>
+          </div>
+          <div id="stat-strike-amount" class="stat-value stat-value--muted">—</div>
+          <div id="stat-strike-amount-meta" class="stat-meta">Not used</div>
+        </article>
+      </section>
+
+      <!-- Navigation Tabs -->
+      <nav class="main-nav" aria-label="Vault sections">
+        <div class="nav-pills" role="tablist">
+          <button type="button" class="nav-tab is-active" data-tab="calendar" role="tab" aria-selected="true">Calendar</button>
+          <button type="button" class="nav-tab" data-tab="reports" role="tab" aria-selected="false">Reports &amp; Charts</button>
+          <button type="button" class="nav-tab" data-tab="transactions" role="tab" aria-selected="false">Transactions</button>
+          <button type="button" class="nav-tab" data-tab="badges" role="tab" aria-selected="false">Badges</button>
+          <button type="button" class="nav-tab" data-tab="backup" role="tab" aria-selected="false">Backup &amp; Restore</button>
+          <button type="button" class="nav-tab" data-tab="notifications" role="tab" aria-selected="false">
+            <span>Notifications</span>
+            <span id="nav-notif-dot" class="nav-dot" hidden></span>
+          </button>
+        </div>
+        <span id="sync-status" class="sync-pill" role="status" aria-live="polite">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="sync-label">Connecting…</span>
+        </span>
+      </nav>
+
+      <!-- TAB: CALENDAR -->
+      <section id="tab-panel-calendar" class="tab-panel" role="tabpanel">
+        <div class="workspace-grid">
+          <div class="calendar-panel">
+            <div class="toolbar">
+              <div class="filter-group" role="tablist" aria-label="Filter days">
+                <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+                  <span>All</span><span class="filter-count" id="count-all">365</span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="pending" role="tab" aria-selected="false">
+                  <span>Pending</span><span class="filter-count" id="count-pending">365</span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="unlocked" role="tab" aria-selected="false">
+                  <span>Unlocked</span><span class="filter-count" id="count-unlocked">0</span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="locked" role="tab" aria-selected="false">
+                  <span>Upcoming</span><span class="filter-count" id="count-locked">0</span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="missed" role="tab" aria-selected="false">
+                  <span>Missed</span><span class="filter-count" id="count-missed">0</span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">
+                  <span>Completed</span><span class="filter-count" id="count-completed">0</span>
+                </button>
+                <button type="button" class="filter-btn" data-filter="strike_out" role="tab" aria-selected="false">
+                  <span>Strike Out</span><span class="filter-count" id="count-strike-out">0</span>
+                </button>
+              </div>
+
+              <div class="toolbar-right">
+                <label for="month-select" class="sr-only">Filter by month</label>
+                <select id="month-select" class="select-control">
+                  <option value="all">All Months (2027)</option>
+                  <option value="2027-01">Jan 2027</option>
+                  <option value="2027-02">Feb 2027</option>
+                  <option value="2027-03">Mar 2027</option>
+                  <option value="2027-04">Apr 2027</option>
+                  <option value="2027-05">May 2027</option>
+                  <option value="2027-06">Jun 2027</option>
+                  <option value="2027-07">Jul 2027</option>
+                  <option value="2027-08">Aug 2027</option>
+                  <option value="2027-09">Sep 2027</option>
+                  <option value="2027-10">Oct 2027</option>
+                  <option value="2027-11">Nov 2027</option>
+                  <option value="2027-12">Dec 2027</option>
+                </select>
+
+                <form id="jump-form" class="jump-form" autocomplete="off">
+                  <label for="jump-input" class="sr-only">Jump to day number (1 to 365)</label>
+                  <input id="jump-input" type="number" min="1" max="365" step="1" inputmode="numeric" placeholder="Day (1–365)" />
+                  <button type="submit" class="btn btn-secondary btn-sm">Go</button>
+                </form>
+              </div>
+            </div>
+
+            <div id="global-strike-notice" class="strike-notice" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+              </svg>
+              <span id="global-strike-notice-text">Strike Out has been permanently used.</span>
+            </div>
+
+            <div id="calendar-empty" class="empty-state" hidden>
+              <p id="calendar-empty-text">No days match this filter.</p>
+              <button type="button" id="clear-filter-btn" class="btn btn-secondary btn-sm">Show all 365 days</button>
+            </div>
+
+            <div id="calendar-loading" class="loading-state">
+              <span class="spinner spinner--lg" aria-hidden="true"></span>
+              <span>Loading 365 days…</span>
+            </div>
+
+            <div id="calendar-grid" class="calendar-grid" role="list" aria-label="Days 1 to 365" hidden></div>
+          </div>
+
+          <aside class="activity-panel" aria-label="Recent Transactions">
+            <div class="activity-header">
+              <div>
+                <h2>Recent Activity</h2>
+                <p class="activity-subtitle">Newest transactions first</p>
+              </div>
+              <span id="tx-count-badge" class="count-badge">0</span>
+            </div>
+
+            <div id="transactions-empty" class="empty-state empty-state--compact">
+              <p>No savings recorded yet.</p>
+              <span class="empty-hint">Once days unlock, complete a Normal Save or one-time Strike Out.</span>
+            </div>
+
+            <ul id="transactions-list" class="tx-list" aria-label="Completed transactions" hidden></ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB: REPORTS & CHARTS -->
+      <section id="tab-panel-reports" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Monthly Savings Reports &amp; Charts</h2>
+              <p class="panel-subtitle">January – December 2027 progress breakdown and offline inline SVG charts</p>
+            </div>
+            <div class="btn-group">
+              <button type="button" id="export-pdf-btn" class="btn btn-primary btn-sm">Download PDF</button>
+              <button type="button" id="export-xlsx-btn" class="btn btn-secondary btn-sm">Download Excel (.xlsx)</button>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <article class="chart-card">
+              <div class="chart-card-header">
+                <h3>Monthly Target vs Saved</h3>
+                <div class="chart-legend">
+                  <span class="legend-item"><i class="swatch swatch--target"></i>Target</span>
+                  <span class="legend-item"><i class="swatch swatch--saved"></i>Saved</span>
+                </div>
+              </div>
+              <div id="chart-monthly-bars" class="chart-container" aria-label="Monthly Target vs Saved bar chart"></div>
+            </article>
+
+            <article class="chart-card">
+              <div class="chart-card-header">
+                <h3>Cumulative Savings</h3>
+                <div class="chart-legend">
+                  <span class="legend-item"><i class="swatch swatch--target"></i>Target Path</span>
+                  <span class="legend-item"><i class="swatch swatch--saved"></i>Actual Saved</span>
+                </div>
+              </div>
+              <div id="chart-cumulative-line" class="chart-container" aria-label="Cumulative Savings line chart"></div>
+            </article>
+
+            <article class="chart-card chart-card--donut">
+              <div class="chart-card-header">
+                <h3>Status Breakdown (365 Days)</h3>
+              </div>
+              <div id="chart-status-donut" class="donut-wrap" aria-label="Day status breakdown donut chart"></div>
+            </article>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Month</th>
+                  <th class="num">Days</th>
+                  <th class="num">Completed</th>
+                  <th class="num">Missed</th>
+                  <th class="num">Upcoming</th>
+                  <th class="num">Target</th>
+                  <th class="num">Saved</th>
+                  <th class="num">Progress</th>
+                </tr>
+              </thead>
+              <tbody id="monthly-reports-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: TRANSACTIONS -->
+      <section id="tab-panel-transactions" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Transaction Ledger</h2>
+              <p class="panel-subtitle">Immutable history of all recorded savings</p>
+            </div>
+            <div class="tx-toolbar">
+              <label for="tx-search-input" class="sr-only">Search transactions</label>
+              <input id="tx-search-input" type="search" class="text-control" placeholder="Search day, date, amount…" />
+              <div class="filter-group filter-group--compact" role="tablist" aria-label="Filter transaction type">
+                <button type="button" class="tx-filter-btn is-active" data-tx-filter="all" role="tab" aria-selected="true">All</button>
+                <button type="button" class="tx-filter-btn" data-tx-filter="normal" role="tab" aria-selected="false">Normal Save</button>
+                <button type="button" class="tx-filter-btn" data-tx-filter="strike_out" role="tab" aria-selected="false">Strike Out</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="tx-table-empty" class="empty-state" hidden>
+            <p>No matching transactions found.</p>
+          </div>
+
+          <div class="table-wrap" id="tx-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Scheduled Date</th>
+                  <th>Type</th>
+                  <th class="num">Amount Saved</th>
+                  <th>Recorded At</th>
+                </tr>
+              </thead>
+              <tbody id="tx-table-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: BADGES -->
+      <section id="tab-panel-badges" class="tab-panel" role="tabpanel" hidden>
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2>Achievement Badges</h2>
+              <p class="panel-subtitle">Unlock milestones at 7, 30, 100, 200, and 365 days plus special streaks</p>
+            </div>
+            <span id="badges-summary-pill" class="stat-chip stat-chip--emerald">0 unlocked</span>
+          </div>
+          <div id="badges-grid" class="badges-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB: BACKUP & RESTORE -->
+      <section id="tab-panel-backup" class="tab-panel" role="tabpanel" hidden>
+        <div class="two-col-grid">
+          <article class="panel-card">
+            <div class="panel-header panel-header--tight">
+              <div>
+                <h2>Download Backup</h2>
+                <p class="panel-subtitle">Export a checksummed JSON snapshot of your entire vault</p>
+              </div>
+            </div>
+            <p class="panel-copy">
+              Your backup includes all completed days, immutable transaction entries, and Strike Out status protected with a SHA-256 integrity checksum.
+            </p>
+            <div class="security-note">
+              <strong>Integrity note:</strong> Store your backup file securely. Restoring merges missing days safely without overwriting existing completed records or bypassing the one-time Strike Out rule.
+            </div>
+            <button type="button" id="download-backup-btn" class="btn btn-primary">Download JSON Backup</button>
+          </article>
+
+          <article class="panel-card">
+            <div class="panel-header panel-header--tight">
+              <div>
+                <h2>Restore from Backup</h2>
+                <p class="panel-subtitle">Upload a previously exported 365Vault `.json` backup file</p>
+              </div>
+            </div>
+
+            <div id="restore-dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload JSON backup file">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              <p><strong>Drop backup JSON here</strong> or click to browse</p>
+              <span class="field-hint">Maximum file size: 1 MB · SHA-256 checksum verified on server</span>
+              <input id="restore-file-input" type="file" accept=".json,application/json" hidden />
+            </div>
+
+            <div id="restore-preview" class="restore-preview" hidden>
+              <div class="detail-summary">
+                <div class="detail-row">
+                  <span class="detail-label">Selected File</span>
+                  <span id="restore-file-name" class="detail-value detail-value--mono">—</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Completed Days in Backup</span>
+                  <span id="restore-file-days" class="detail-value">0</span>
+                </div>
+                <div class="detail-row">
+                  <span class="detail-label">Checksum Present</span>
+                  <span id="restore-file-checksum" class="detail-value">—</span>
+                </div>
+              </div>
+              <div class="btn-group">
+                <button type="button" id="restore-confirm-btn" class="btn btn-primary">Confirm Restore</button>
+                <button type="button" id="restore-cancel-btn" class="btn btn-secondary">Clear</button>
+              </div>
+            </div>
+
+            <div id="restore-result" class="inline-result" role="status" hidden></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB: NOTIFICATIONS -->
+      <section id="tab-panel-notifications" class="tab-panel" role="tabpanel" hidden>
+        <div class="notif-layout">
+          <div class="panel-card">
+            <div class="panel-header panel-header--tight">
+              <div>
+                <h2>Notification Settings</h2>
+                <p class="panel-subtitle">Real browser Web Push reminders (VAPID + AES-128-GCM)</p>
+              </div>
+              <span id="notif-overall-pill" class="status-pill status-pill--pending">Disabled</span>
+            </div>
+
+            <div class="notif-status-grid">
+              <div class="status-tile">
+                <span class="status-tile-label">Browser Permission</span>
+                <span id="notif-browser-perm" class="status-pill status-pill--pending">Default</span>
+              </div>
+              <div class="status-tile">
+                <span class="status-tile-label">Push Service</span>
+                <span id="notif-push-status" class="status-pill status-pill--pending">Inactive</span>
+              </div>
+              <div class="status-tile">
+                <span class="status-tile-label">Active Devices</span>
+                <span id="notif-active-subs" class="status-tile-value">0</span>
+              </div>
+            </div>
+
+            <div id="notif-permission-warning" class="warning-box warning-box--soft" hidden>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <span id="notif-permission-warning-text"></span>
+            </div>
+
+            <div class="notif-master-row">
+              <div>
+                <strong>Web Push Notifications</strong>
+                <p class="field-hint">Receive daily, missed, weekly, monthly, and milestone alerts even when this tab is closed.</p>
+              </div>
+              <button type="button" id="notif-master-btn" class="btn btn-primary">Enable Notifications</button>
+            </div>
+
+            <form id="notif-prefs-form" class="notif-form">
+              <div class="field-group field-group--inline">
+                <div>
+                  <label for="notif-time-input" class="field-label">Daily Reminder Time</label>
+                  <p class="field-hint">Scheduled in <strong>Asia/Kolkata (IST)</strong></p>
+                </div>
+                <input id="notif-time-input" type="time" value="08:00" required class="time-control" />
+              </div>
+
+              <div class="toggle-list">
+                <label class="toggle-item">
+                  <div>
+                    <strong>Daily Reminder</strong>
+                    <span>Reminds you once per day if today's scheduled saving is still pending.</span>
+                  </div>
+                  <input type="checkbox" id="pref-daily" checked />
+                </label>
+
+                <label class="toggle-item">
+                  <div>
+                    <strong>Missed Savings Reminder</strong>
+                    <span>Alerts you when past scheduled days are still uncompleted.</span>
+                  </div>
+                  <input type="checkbox" id="pref-missed" checked />
+                </label>
+
+                <label class="toggle-item">
+                  <div>
+                    <strong>Weekly Summary</strong>
+                    <span>Sunday recap of your completed days and total saved.</span>
+                  </div>
+                  <input type="checkbox" id="pref-weekly" checked />
+                </label>
+
+                <label class="toggle-item">
+                  <div>
+                    <strong>Monthly Report</strong>
+                    <span>1st-of-month summary covering the previous month's progress.</span>
+                  </div>
+                  <input type="checkbox" id="pref-monthly" checked />
+                </label>
+
+                <label class="toggle-item">
+                  <div>
+                    <strong>Achievement Notifications</strong>
+                    <span>Celebrates milestones at 7, 30, 100, 200, and 365 days.</span>
+                  </div>
+                  <input type="checkbox" id="pref-achievement" checked />
+                </label>
+              </div>
+
+              <div class="btn-group">
+                <button type="submit" id="notif-save-btn" class="btn btn-primary">Save Preferences</button>
+                <button type="button" id="notif-test-btn" class="btn btn-secondary">Send Test Notification</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="notif-side-stack">
+            <article class="panel-card">
+              <div class="panel-header panel-header--tight">
+                <div>
+                  <h3>Active Devices</h3>
+                  <p class="panel-subtitle">Subscribed browsers receiving Web Push</p>
+                </div>
+              </div>
+              <div id="notif-devices-empty" class="empty-state empty-state--compact">
+                <p>No active push devices.</p>
+                <span class="empty-hint">Click Enable Notifications above to subscribe this browser.</span>
+              </div>
+              <ul id="notif-devices-list" class="device-list" hidden></ul>
+            </article>
+
+            <article class="panel-card">
+              <div class="panel-header panel-header--tight">
+                <div>
+                  <h3>Notification History</h3>
+                  <p class="panel-subtitle">Recent reminders &amp; delivery status</p>
+                </div>
+                <span id="notif-history-count" class="count-badge">0</span>
+              </div>
+              <div id="notif-history-empty" class="empty-state empty-state--compact">
+                <p>No notifications sent yet.</p>
+              </div>
+              <ul id="notif-history-list" class="notif-history-list" hidden></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Change Name Modal -->
+  <div id="name-modal-backdrop" class="modal-backdrop" hidden>
+    <div id="name-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="name-modal-title">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker">Display Name</span>
+          <h2 id="name-modal-title">Change Your Name</h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="name-modal-close" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="change-name-form" class="modal-body" novalidate>
+        <div class="field-group">
+          <label for="change-name-input" class="field-label">Your Name</label>
+          <input id="change-name-input" class="text-control" type="text" maxlength="60" placeholder="Enter Your Name" required />
+          <p class="field-hint">Updates your greeting and exported PDF/Excel report headers.</p>
+          <p id="change-name-error" class="field-error" role="alert" hidden></p>
+        </div>
+        <div class="modal-footer modal-footer--flush">
+          <button type="button" id="name-modal-cancel" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="name-modal-save" class="btn btn-primary">Save Name</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Day Action Modal -->
+  <div id="day-modal-backdrop" class="modal-backdrop" hidden>
+    <div id="day-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="day-modal-title" aria-describedby="day-modal-desc">
+      <div class="modal-header">
+        <div>
+          <span id="day-modal-kicker" class="modal-kicker">Vault Day</span>
+          <h2 id="day-modal-title">Day 1</h2>
+          <p id="day-modal-date" class="modal-date-sub">January 1, 2027</p>
+        </div>
+        <button type="button" class="icon-close-btn" id="day-modal-close" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="day-modal-desc" class="modal-body">
+        <div class="detail-summary">
+          <div class="detail-row">
+            <span class="detail-label">Scheduled Date</span>
+            <span id="day-modal-scheduled" class="detail-value detail-value--mono">2027-01-01</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Normal Target</span>
+            <span id="day-modal-target" class="detail-value">₹1</span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">Status</span>
+            <span id="day-modal-status" class="status-pill status-pill--pending">Pending</span>
+          </div>
+        </div>
+
+        <div id="day-modal-pending-actions" class="modal-actions-stack">
+          <p id="day-modal-lock-notice" class="inline-hint inline-hint--lock" hidden></p>
+          <p id="day-modal-actions-helper" class="modal-helper">Choose how you want to complete this day:</p>
+
+          <button type="button" id="day-modal-normal-btn" class="action-option action-option--normal">
+            <div class="action-option-main">
+              <span class="action-option-title">Normal Save</span>
+              <span id="day-modal-normal-sub" class="action-option-desc">Save exact target amount ₹1</span>
+            </div>
+            <span id="day-modal-normal-amount" class="action-option-badge">₹1</span>
+          </button>
+
+          <button type="button" id="day-modal-strike-btn" class="action-option action-option--strike">
+            <div class="action-option-main">
+              <span class="action-option-title">Strike Out</span>
+              <span id="day-modal-strike-sub" class="action-option-desc">One-time custom amount save for this day</span>
+            </div>
+            <span id="day-modal-strike-badge" class="action-option-badge action-option-badge--strike">1× Power</span>
+          </button>
+
+          <p id="day-modal-strike-hint" class="inline-hint" hidden></p>
+        </div>
+
+        <div id="day-modal-completed-summary" class="completed-summary" hidden>
+          <div id="day-modal-completed-banner" class="completed-banner">
+            <span id="day-modal-completed-type-label" class="completed-banner-label">Normal Save</span>
+            <span id="day-modal-completed-saved" class="completed-banner-amount">₹1</span>
+          </div>
+          <div class="detail-summary">
+            <div class="detail-row">
+              <span class="detail-label">Save Type</span>
+              <span id="day-modal-save-type" class="detail-value">Normal Save</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Original Target</span>
+              <span id="day-modal-orig-target" class="detail-value">₹1</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Actual Saved</span>
+              <span id="day-modal-actual-saved" class="detail-value detail-value--accent">₹1</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Completed At</span>
+              <span id="day-modal-completed-at" class="detail-value detail-value--mono">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="day-modal-footer-close" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Strike Out Confirmation Popup -->
+  <div id="strike-modal-backdrop" class="modal-backdrop modal-backdrop--top" hidden>
+    <div id="strike-modal" class="modal modal--strike" role="dialog" aria-modal="true" aria-labelledby="strike-modal-title" aria-describedby="strike-modal-warning">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker modal-kicker--strike">One-Time Action</span>
+          <h2 id="strike-modal-title">Confirm Strike Out · Day 1</h2>
+        </div>
+        <button type="button" class="icon-close-btn" id="strike-modal-close" aria-label="Close strike out confirmation">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="strike-form" class="modal-body" novalidate>
+        <div id="strike-modal-warning" class="warning-box" role="note">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+            <path d="M12 9v4M12 17h.01" />
+          </svg>
+          <div>
+            <strong>Permanent, one-time use only.</strong>
+            <p>Strike Out can be used only <strong>ONCE</strong> across all 365 days and is permanently saved. Once confirmed, Strike Out will be disabled for every other day. Normal Save will continue working.</p>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="strike-amount-input" class="field-label">Custom Saving Amount (INR)</label>
+          <div class="currency-input-wrap">
+            <span class="currency-prefix" aria-hidden="true">₹</span>
+            <input
+              id="strike-amount-input"
+              name="amount"
+              type="number"
+              min="0.01"
+              max="10000000"
+              step="0.01"
+              inputmode="decimal"
+              placeholder="200"
+              autocomplete="off"
+              aria-describedby="strike-amount-error strike-amount-hint"
+              required
+            />
+          </div>
+          <p id="strike-amount-hint" class="field-hint">Enter a positive amount up to ₹1,00,00,000 (max 2 decimal places).</p>
+          <p id="strike-amount-error" class="field-error" role="alert" hidden></p>
+        </div>
+
+        <div class="strike-preview" aria-live="polite">
+          <div class="preview-col">
+            <span class="preview-label">Original Target</span>
+            <span id="strike-preview-target" class="preview-target">₹1</span>
+          </div>
+          <span class="preview-arrow" aria-hidden="true">→</span>
+          <div class="preview-col preview-col--right">
+            <span class="preview-label">Custom Saved Amount</span>
+            <span id="strike-preview-amount" class="preview-custom">—</span>
+          </div>
+        </div>
+
+        <div class="modal-footer modal-footer--flush">
+          <button type="button" id="strike-cancel-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="strike-confirm-btn" class="btn btn-strike">
+            <span class="btn-label">Confirm Strike Out</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
