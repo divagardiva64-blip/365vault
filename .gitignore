@@ -1,0 +1,23 @@
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+
+# Local database & runtime state (NEVER commit live user data)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/.google_token_key
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
