@@ -1,0 +1,23 @@
+# Single-platform Render deployment Blueprint for 365Vault (Python 3 + SQLite Persistent Disk)
+services:
+  - type: web
+    name: 365vault
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 server.py
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: 365vault-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DB_PATH
+        value: /var/data/365vault.db
+      - key: CHALLENGE_TZ
+        value: Asia/Kolkata
+      - key: VAPID_SUBJECT
+        value: mailto:admin@365vault.local
